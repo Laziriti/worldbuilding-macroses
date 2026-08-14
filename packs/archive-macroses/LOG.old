@@ -1,7 +1,3 @@
-2026/08/04-12:36:23.503 cf18 Recovering log #1672
-2026/08/04-12:36:23.511 cf18 Delete type=0 #1672
-2026/08/04-12:36:23.511 cf18 Delete type=3 #1670
-2026/08/04-19:13:27.076 a784 Level-0 table #1677: started
-2026/08/04-19:13:27.076 a784 Level-0 table #1677: 0 bytes OK
-2026/08/04-19:13:27.079 a784 Delete type=0 #1675
-2026/08/04-19:13:27.088 a784 Manual compaction at level-0 from '!folders!0aWwNO3dgL816NUu' @ 72057594037927935 : 1 .. '!macros!zyIHBlk0pQGZkQjJ' @ 0 : 0; will stop at (end)
+2026/08/14-00:22:21.163 8054 Recovering log #1752
+2026/08/14-00:22:21.171 8054 Delete type=0 #1752
+2026/08/14-00:22:21.171 8054 Delete type=3 #1750
