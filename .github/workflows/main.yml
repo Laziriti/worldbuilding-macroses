@@ -3,12 +3,11 @@ name: Create Module Files For GitHub Release
 env:
   project_url: "https://github.com/${{github.repository}}"
   latest_manifest_url: "https://github.com/${{github.repository}}/releases/latest/download/module.json"
-  release_module_url: "https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/module.zip"
 
 on:
   release:
     types: [published]
-  workflow_dispatch: # ДОБАВЛЕНО: теперь скрипт можно запустить кнопкой во вкладке Actions!
+  workflow_dispatch: # Ручной запуск по кнопке
 
 jobs:
   build:
@@ -18,14 +17,24 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4 # ОБНОВЛЕНО до v4 (решает проблему с Node.js)
+        uses: actions/checkout@v4
 
-      # Извлекаем версию без старого плагина (решает проблему с set-output)
-      - name: Extract Version From Tag
-        id: get_version
+      # Умный поиск тега: если автоматика - берет из события, если ручками - ищет последний релиз
+      - name: Determine Target Release
+        id: get_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG_NAME="${{ github.event.release.tag_name || github.ref_name }}"
+          if [ "${{ github.event_name }}" = "release" ]; then
+            TAG_NAME="${{ github.event.release.tag_name }}"
+          else
+            # Ищем самый свежий релиз через GitHub CLI
+            TAG_NAME=$(gh release view --json tagName -q .tagName)
+          fi
+          
           VERSION="${TAG_NAME#v}"
+          
+          echo "tag=$TAG_NAME" >> $GITHUB_OUTPUT
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       - name: Modify Module Manifest With Release-Specific Values
@@ -34,27 +43,22 @@ jobs:
         with:
           files: 'module.json'
         env:
-          VERSION: ${{ steps.get_version.outputs.version }}
+          VERSION: ${{ steps.get_release.outputs.version }}
           URL: ${{ env.project_url }}
           MANIFEST: ${{ env.latest_manifest_url }}
-          DOWNLOAD: ${{ env.release_module_url }}
+          DOWNLOAD: "https://github.com/${{github.repository}}/releases/download/${{ steps.get_release.outputs.tag }}/module.zip"
 
       - name: Create Module Archive
         run: |
-          # Добавлено || true в конце, чтобы скрипт не падал, если какой-то папки нет
           zip -r ./module.zip module.json README.md LICENSE templates scripts/ styles/ packs/ assets/ language/ lang/ || true
 
+      # Обновляем найденный релиз (добавляем файлы)
       - name: Update Release With Files
-        id: create_version_release
         uses: ncipollo/release-action@v1
-        # Выполняем этот шаг только если это реальный релиз (чтобы ручной запуск не падал)
-        if: github.event_name == 'release' 
         with:
           allowUpdates: true
-          name: ${{ github.event.release.name }}
-          draft: ${{ github.event.release.draft }} # ИСПРАВЛЕНА опечатка (было unpublished)
-          prerelease: ${{ github.event.release.prerelease }}
+          omitBodyDuringUpdate: true # Не затираем описание релиза
+          omitNameDuringUpdate: true # Не затираем название релиза
+          tag: ${{ steps.get_release.outputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: './module.json, ./module.zip'
-          tag: ${{ github.event.release.tag_name }}
-          body: ${{ github.event.release.body }}
