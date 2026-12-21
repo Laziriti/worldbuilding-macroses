@@ -1,0 +1,100 @@
+.wb-tiles {
+  text-align: center;
+  font-size: 13px;
+}
+
+.wb-tiles .tile-mode,
+.wb-tiles .tile-actions,
+.wb-tiles label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wb-tiles .tile-mode span {
+  padding: 3px 9px;
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  background: #185aa3;
+}
+
+.wb-tiles .tile-mode:has(:checked) span { background: #aa460d; }
+
+.wb-tiles .tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
+  padding: 4px;
+  max-height: min(480px, 55vh);
+  overflow-y: auto;
+}
+
+.wb-tiles .tile-grid button {
+  position: relative;
+  display: block;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.wb-tiles .tile-grid button[aria-pressed="true"] {
+  border-color: #50be79;
+  box-shadow: 0 0 5px #50be7980;
+}
+
+.wb-tiles .tile-grid button[aria-pressed="false"]:not([data-tile=""]):not(:hover) .tile-preview {
+  opacity: .45;
+}
+
+.wb-tiles .tile-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 110px;
+  background: #222;
+  color: #ccc;
+}
+
+.wb-tiles .tile-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #222;
+  border: none;
+}
+
+.wb-tiles .tile-name {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 5px;
+  line-height: 26px;
+}
+
+.wb-tiles .tile-grid :is(b, em) {
+  position: absolute;
+  top: 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font: normal 11px/19px sans-serif;
+  background: #000c;
+  color: white;
+}
+
+.wb-tiles b { left: 4px; }
+.wb-tiles em { right: 4px; }
+.wb-tiles em:empty { display: none; }
+.wb-tiles [aria-pressed="true"] em { background: #1b7341; }
+.wb-tiles small { display: block; margin: 6px; }
+.wb-tiles .tile-actions button { width: auto; font-size: 12px; }
+.wb-tiles [data-op="restore"] { border-color: #ef963e; }

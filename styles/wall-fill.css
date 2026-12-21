@@ -1,0 +1,29 @@
+.wb-wall-fill {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.wb-wall-fill label, .wb-wall-fill .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wb-wall-fill :is(select, input[type="range"], button) {
+  flex: 1;
+  min-width: 0;
+}
+.wb-wall-fill output {
+  min-width: 3em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wb-wall-fill [role="status"] {
+  padding: 8px;
+  border: 1px solid var(--color-border-light-primary);
+  border-radius: 4px;
+  min-height: 3.6em;
+}
+.wb-wall-fill [data-create]:enabled {
+  border-color: #42b974;
+}

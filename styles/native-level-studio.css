@@ -1,0 +1,84 @@
+
+.wb-nls, .wb-nls .nls-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  overflow: auto;
+  padding: 5px;
+  font-size: 13px;
+}
+.wb-nls { max-height: calc(100dvh - 145px); }
+.wb-nls > * { flex-shrink: 0; }
+.wb-nls p, .wb-nls .nls-status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.wb-nls .nls-status:empty { display: none; }
+.wb-nls .nls-status { border-top: 1px solid #8886; padding-top: 5px; }
+.wb-nls .nls-row, .wb-nls label:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wb-nls label:has(select), .wb-nls label:has(input[type=text]) {
+  flex: 1;
+  min-width: 150px;
+}
+.wb-nls :is(select, input[type=text], input[type=range]) { flex: 1; min-width: 90px; }
+.wb-nls input[type=number] { width: 78px; }
+.wb-nls button { width: auto; min-height: 30px; white-space: normal; }
+.wb-nls .nls-menu button { justify-content: flex-start; padding: 12px; }
+.wb-nls button[aria-pressed=true], .wb-nls .nls-drop.over {
+  background: #4691eb4d;
+  border-color: #64a9ff;
+  box-shadow: inset 0 0 0 1px #64a9ff;
+}
+.wb-nls button[data-mode=keep][aria-pressed=true] {
+  background: #37be6940;
+  border-color: #5bd48b;
+  box-shadow: inset 0 0 0 1px #5bd48b;
+}
+.wb-nls .nls-drop { border: 2px dashed #8697ac; padding: 18px; text-align: center; }
+.wb-nls .nls-table { overflow: auto; max-height: 42dvh; }
+.wb-nls table { width: 100%; min-width: 720px; margin: 0; }
+.wb-nls :is(th, td) { padding: 5px; }
+.wb-nls details { border: 1px solid #8885; border-radius: 4px; padding: 5px 8px; }
+.wb-nls summary { cursor: pointer; font-weight: bold; }
+.wb-nls details > :not(summary) { margin-top: 8px; }
+.wb-nls-flex { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.wb-nls.nls-edit { flex: 1; max-height: none; gap: 6px; }
+.wb-nls .nls-viewport {
+  flex: 1 1 240px;
+  min-height: 190px;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #888;
+  background: repeating-conic-gradient(#232323 0 25%, #373737 0 50%) 0 0 / 20px 20px;
+}
+.wb-nls .nls-viewport > div { position: relative; }
+.wb-nls .nls-viewport canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+.wb-nls-full {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}

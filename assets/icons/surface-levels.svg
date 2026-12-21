@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#4c00a8"/>
+  <g fill="#fff">
+    <path fill-rule="evenodd" d="M38 169Q256 -86 474 169Q256 424 38 169ZM330 169a74 74 0 1 0-148 0 74 74 0 1 0 148 0"/>
+    <circle cx="256" cy="169" r="40"/>
+    <path id="layer" d="M38 292l49-24 169 79 169-79 49 24-218 103Z"/>
+    <use href="#layer" y="78"/>
+  </g>
+</svg>

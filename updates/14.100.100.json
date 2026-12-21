@@ -1,0 +1,18 @@
+{
+  "ru": [
+    "Макросы переехали из самостоятельным макросов, в код модуля, так как поддерживать макросы полностью самостоятельными ставновится слишком накладно. Это значит что макросы теперь не могут работать без включенного модуля. Разумеется результат работы макросов оставется на месте. Скорее всего это не финальный вариант, есть планы на будущее, добавить сборку, что бы можно было получить макрос в самостоятельном виде, будет как отдельная функция, либо сам модуль вернутся к виду самостоятельных макросов.",
+    "Некоторые макросы поменяли свою группу, например теперь есть новая группа Уровни",
+    "Несколько макросов из нерелизнутых переехали в релизнутые группы",
+    "Часть макросов переехала и стала фичами в модуле Laziriti QoL and Performance, они там и останутся, так как по моему мнению они более удобны в виде фич, а не отдельных макросов. В будущем могут быть точечные перестановки.",
+    "В «Изменении бланка журналов» теперь видно, сколько выбранных журналов скрыто фильтром. Откат пропускает журналы, у которых после операции сменили бланк.",
+    "Теперь при входе в мир можно увидеть изменения в установленной версии модуля."
+  ],
+  "en": [
+    "Macro implementations now live in the module to simplify maintenance. You need to enable the module to run the macros. Changes made by previous runs remain in place.",
+    "Some macros moved to different groups, including the new Levels group.",
+    "Several previously unreleased macros are now available in the published groups.",
+    "Some macros now live in Laziriti QoL and Performance as built-in features because they are easier to use there. They will stay there, though individual tools may move in the future.",
+    "The journal sheet dialog now shows how many selected journals the filter hides. Undo skips journals whose sheets have changed since the operation.",
+    "You can now see release notes for the installed module version when you enter a world."
+  ]
+}

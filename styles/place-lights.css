@@ -1,0 +1,60 @@
+.wb-lights {
+  display: grid;
+  gap: 9px;
+  max-height: 68vh;
+  overflow: auto;
+  padding: 4px 8px 6px 4px;
+  font-size: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.wb-lights :is(.row, label, [data-tags]) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.wb-lights .row > input, .wb-lights select { flex: 1; min-width: 0; }
+.wb-lights button { font-size: 12px; min-width: 0; width: auto; }
+.wb-lights .choices, .wb-lights .basic {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+}
+.wb-lights .choices button {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 4px solid var(--swatch);
+}
+.wb-lights [aria-pressed="true"] { outline: 2px solid var(--color-warm-1, #eb9d47); }
+.wb-lights [data-custom], .wb-lights [data-levels] { max-height: 120px; overflow: auto; padding: 2px; }
+.wb-lights .basic { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
+.wb-lights .basic label { justify-content: space-between; }
+.wb-lights .basic input { width: 58px; min-width: 0; height: 27px; }
+.wb-lights .slider { display: grid; grid-template-columns: 110px 1fr 36px; }
+.wb-lights output { font-variant-numeric: tabular-nums; text-align: right; }
+.wb-lights details { border-top: 1px solid currentColor; padding-top: 6px; }
+.wb-lights summary { cursor: pointer; font-weight: bold; }
+.wb-lights details > :not(summary) { margin-top: 6px; }
+.wb-lights [data-tags] { flex-wrap: wrap; }
+.wb-lights [data-tags]:empty { display: none; }
+.wb-lights [data-btn="start"] { background: #245c83; color: white; font-weight: bold; }
+.wb-light-indicator {
+  position: fixed;
+  bottom: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+  background: #17496fee;
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: white;
+  font-size: 13px;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+  white-space: pre-wrap;
+  box-shadow: 0 3px 14px #0006;
+}
+.wb-light-indicator.negative { background: #48235dee; }

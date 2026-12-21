@@ -1,0 +1,18 @@
+.wb-relink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  max-height: 70vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 4px 10px 4px 2px;
+}
+.wb-relink :is(section, aside, details) {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 6px;
+}
+.wb-relink aside { border-color: #d89b00; background: #ffc10712; }
+.wb-relink input:not([type="checkbox"]) { display: block; width: 100%; margin-block: 6px; }
+.wb-relink summary { cursor: pointer; font-weight: bold; }
+.wb-relink pre { white-space: pre-wrap; overflow: auto; max-height: 320px; font-size: 12px; }

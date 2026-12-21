@@ -1,0 +1,76 @@
+.wb-banner {
+  display: grid;
+  gap: 12px;
+  max-height: 76vh;
+  overflow: auto;
+  container-type: inline-size;
+}
+.wb-banner fieldset {
+  display: grid;
+  grid-template-columns: minmax(270px, 2fr) minmax(0, 3fr);
+  gap: 18px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.wb-banner :is(.settings, .preview) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.wb-banner .settings label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  min-width: 0;
+}
+.wb-banner :is(.path, .zoom) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: end;
+}
+.wb-banner .settings .copy {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  font-weight: normal;
+}
+.wb-banner .stage {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  height: clamp(180px, 48vh, 440px);
+  background: repeating-conic-gradient(#8882 0 25%, #2222 0 50%) center / 18px 18px;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  padding: 8px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.wb-banner canvas {
+  max-width: min(100%, calc(100cqh * var(--banner-aspect)));
+  height: auto;
+  outline: 1px solid #fffc;
+  box-shadow: 0 2px 12px #0006;
+  touch-action: none;
+  cursor: grab;
+}
+.wb-banner canvas:active { cursor: grabbing; }
+.wb-banner .zoom {
+  grid-template-columns: minmax(0, 1fr) 5ch auto;
+  align-items: center;
+}
+.wb-banner [role="status"] {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  border-top: 1px solid #8886;
+  padding-top: 8px;
+}
+.wb-banner [hidden] { display: none; }
+.wb-banner textarea { font: 12px monospace; }
+.wb-banner button[name="generate"] { border-color: var(--color-border-highlight, #c96b32); }
+@container (max-width: 620px) {
+  .wb-banner fieldset { grid-template-columns: minmax(0, 1fr); }
+}

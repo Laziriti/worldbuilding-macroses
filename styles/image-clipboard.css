@@ -1,0 +1,63 @@
+.wb-clip {
+  --edge: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  max-height: 72vh;
+  overflow: auto;
+  font-size: 13px;
+}
+.wb-clip details { border: var(--edge); border-radius: 6px; margin-bottom: 8px; }
+.wb-clip summary, .wb-clip-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-weight: bold;
+}
+.wb-clip summary { cursor: pointer; background: color-mix(in srgb, currentColor 7%, transparent); }
+.wb-clip summary::after { content: "▸"; margin-left: auto; }
+.wb-clip details[open] summary::after { transform: rotate(90deg); }
+.wb-clip-body { padding: 8px; }
+.wb-clip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+  max-height: 252px;
+  overflow: auto;
+  padding: 2px;
+}
+.wb-clip-card { position: relative; min-width: 0; }
+.wb-clip button.wb-clip-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 108px;
+  padding: 0;
+  background: #17191e;
+  color: white;
+  border: 1px solid #ffffff40;
+  border-radius: 6px;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.wb-clip button.wb-clip-image:is(:hover, :focus-visible, :disabled) { border-color: #54deae; }
+.wb-clip-image img { display: block; width: 100%; height: 82px; object-fit: cover; border: 0; }
+.wb-clip-image i { position: absolute; top: 36px; left: 44%; }
+.wb-clip-name, .wb-clip-kind { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-clip-name { font-size: 11px; padding: 4px; }
+.wb-clip-kind, .wb-clip-size {
+  position: absolute;
+  right: 3px;
+  border-radius: 4px;
+  padding: 2px 4px;
+  background: #000c;
+  font-size: 10px;
+}
+.wb-clip-kind { top: 3px; max-width: calc(100% - 32px); }
+.wb-clip-size { bottom: 26px; }
+.wb-clip button.wb-clip-icon { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; font-size: 11px; }
+.wb-clip-card .wb-clip-icon { position: absolute; top: 4px; left: 4px; color: white; background: #000c; }
+.wb-clip-zone { border: 2px dashed #8888; padding: 14px; text-align: center; border-radius: 6px; }
+.wb-clip-zone small { display: block; margin-top: 6px; pointer-events: none; }
+.wb-clip-zone.over { border-color: #54deae; background: #54deae22; }
+.wb-clip-groups { max-height: 310px; overflow: auto; }
+.wb-clip-heading { justify-content: space-between; overflow-wrap: anywhere; }
+.wb-clip-status { position: sticky; bottom: 0; padding: 7px; background: #23262e; color: white; border-radius: 5px; }

@@ -1,0 +1,45 @@
+.wb-level-migration {
+  display: grid;
+  gap: 12px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 4px 12px 4px 4px;
+}
+
+.wb-level-migration ul {
+  max-height: 10em;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 6px 6px 24px;
+  border: 1px solid var(--color-border-light-primary, #777);
+  border-radius: 4px;
+}
+
+.wb-level-migration :is(select, input[type="number"], small) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.wb-level-migration small {
+  color: var(--color-text-secondary);
+}
+
+.wb-level-migration .warnings {
+  border-color: #e6a254;
+}
+
+.wb-surfaces .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.wb-surfaces label:has(input[type="checkbox"]):not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wb-surfaces label[hidden] { display: none; }
+.wb-surfaces strong.warnings { border-inline-start: 3px solid #e6a254; padding-inline-start: 8px; }

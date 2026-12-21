@@ -1,0 +1,94 @@
+#wb-scene-portal-tiles .window-content { padding: 0; overflow: hidden; }
+.wb-portals {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: inline-size;
+  --line: 1px solid rgba(145, 158, 177, .32);
+}
+.wb-portals .sp-tools, .wb-portals .sp-tools > div, .wb-portals footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wb-portals .sp-tools, .wb-portals footer { padding: 8px; justify-content: space-between; }
+.wb-portals button { width: auto; height: auto; min-height: 32px; padding: 4px 8px; }
+.wb-portals button[aria-pressed=true] { border-color: #ffb347; background: #ad63174d; }
+.wb-portals button[data-op=sync] { background: #25613f; color: white; border-color: #4d9e5d; }
+.wb-portals button[data-op=purge] { border-color: #c35252; background: #93222236; }
+.wb-portals .sp-main { display: grid; grid-template-columns: minmax(0, 1fr) 292px; min-height: 0; flex: 1; border-top: var(--line); }
+.wb-portals .sp-work { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.wb-portals .sp-board {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  outline: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background-color: #131820;
+  background-image: linear-gradient(#ffffff0c 1px, transparent 1px), linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
+}
+.wb-portals .sp-board:active { cursor: grabbing; }
+.wb-portals .sp-board:is([data-mode=link],[data-mode=bilink]) { cursor: crosshair; }
+.wb-portals .sp-world { position: absolute; transform-origin: 0 0; left: 0; top: 0; }
+.wb-portals svg { position: absolute; overflow: visible; fill: none; stroke-linecap: round; }
+.wb-portals g { color: #5da9df; cursor: pointer; pointer-events: stroke; }
+.wb-portals g.both { color: #6bd780; }
+.wb-portals g:hover { color: #c4eeff; }
+.wb-portals g.chosen { color: #ffb347; }
+.wb-portals [data-mode=unlink] g:hover { color: #ff7979; }
+.wb-portals .sp-card {
+  position: absolute;
+  box-sizing: border-box;
+  width: 230px;
+  height: 84px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 9px;
+  align-items: center;
+  cursor: pointer;
+  border: 2px solid #547f9c;
+  border-radius: 8px;
+  background: #27313c;
+  color: white;
+  font: 13px sans-serif;
+}
+.wb-portals [data-mode=select] .sp-card { cursor: move; }
+.wb-portals .sp-card:hover { border-color: #8bd6ff; }
+.wb-portals .sp-card.chosen { border-color: #ffb347; background: #294b6b; box-shadow: 0 0 14px #ffb34766; }
+.wb-portals .sp-card img { grid-row: span 3; width: 58px; height: 64px; object-fit: cover; border: 0; border-radius: 5px; }
+.wb-portals .sp-card > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wb-portals .sp-card span { color: #9ed6ff; }
+.wb-portals .sp-card small { color: #c1ccda; }
+.wb-portals .sp-empty, .wb-portals .sp-help {
+  position: absolute;
+  text-align: center;
+  color: #c1ccda;
+  pointer-events: none;
+  inset: auto 12px 10px;
+  padding: 6px;
+  background: #090d14bf;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.wb-portals .sp-empty { bottom: 50%; background: none; font-size: 16px; }
+.wb-portals .sp-empty i { display: block; margin-bottom: 12px; font-size: 30px; color: #8bd6ff; }
+.wb-portals [hidden] { display: none; }
+.wb-portals footer { font-size: 12px; overflow-wrap: anywhere; }
+.wb-portals .sp-count { opacity: .8; }
+.wb-portals aside { overflow-y: auto; border-left: var(--line); font-size: 13px; }
+.wb-portals aside section { padding: 12px; border-bottom: var(--line); display: grid; gap: 9px; }
+.wb-portals aside :is(h3,p) { margin: 0; }
+.wb-portals aside label { display: grid; gap: 4px; min-width: 0; }
+.wb-portals aside label.sp-check { grid-template-columns: 20px 1fr; align-items: center; }
+.wb-portals aside :is(input:not([type=checkbox]),select,button) { width: 100%; }
+.wb-portals .sp-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@container (max-width: 1050px) {
+  .wb-portals .sp-tools > div button span { display: none; }
+  .wb-portals .sp-main { grid-template-columns: minmax(0,1fr) 245px; }
+}

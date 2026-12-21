@@ -1,0 +1,26 @@
+.wb-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 70vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 4px;
+}
+.wb-thumbs fieldset { display: grid; gap: 9px; min-width: 0; margin: 0; }
+.wb-thumbs legend { font-weight: bold; }
+.wb-thumbs .tools, .wb-thumbs .tick { display: flex; align-items: center; gap: 8px; }
+.wb-thumbs .tools { flex-wrap: wrap; }
+.wb-thumbs button, .wb-thumbs .tick input { width: auto; flex: none; }
+.wb-thumbs .tools input { flex: 1; min-width: 180px; }
+.wb-thumbs .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; align-items: end; }
+.wb-thumbs select, .wb-thumbs input[type=number], .wb-thumbs progress, .wb-thumbs textarea { width: 100%; }
+.wb-thumbs .packs { max-height: 185px; overflow: auto; }
+.wb-thumbs .packs label { padding: 6px; cursor: pointer; border-radius: 4px; }
+.wb-thumbs .packs label:hover { background: #80808022; }
+.wb-thumbs .packs label:has(:checked) { background: #3985cc30; }
+.wb-thumbs small { display: block; opacity: .8; }
+.wb-thumbs .notice { margin: 0; padding: 8px; border-left: 3px solid #d99a27; background: #d99a2714; }
+.wb-thumbs [hidden] { display: none !important; }
+.wb-thumbs td:last-child { text-align: right; font-weight: bold; }
+.wb-thumbs textarea { min-height: 240px; font: 12px monospace; resize: vertical; }

@@ -1,0 +1,68 @@
+#wbm-scene-music {
+  --sm-line: color-mix(in srgb, currentColor 22%, transparent);
+  --sm-wash: color-mix(in srgb, currentColor 6%, transparent);
+  --sm-green: #20ac86;
+  min-width: min(620px, 96vw);
+  min-height: min(320px, 80dvh);
+  max-height: 80dvh;
+
+  & [hidden] { display: none !important; }
+  & :is(.window-content, form, .dialog-content, .sm-panels > section) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  & .sm-panels {
+    display: grid;
+    grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    flex: 1;
+  }
+  & :is(.sm-panels > section, .sm-card, .mm-player) {
+    padding: 10px;
+    border-radius: 9px;
+    border: 1px solid var(--sm-line);
+    background: var(--sm-wash);
+  }
+  & :is(.sm-row, .sm-track, .mm-player) { display: flex; align-items: center; gap: 7px; }
+  & :is(.sm-row > div, .sm-row > strong, input[type=search], .seek) { flex: 1; min-width: 0; }
+  & button[data-mm] { flex: none; width: 28px; height: 28px; padding: 0; }
+  & :is([data-mm=clear], [data-mm=unlink]) { border-color: #db5656; }
+  & :is([data-mm=clear], [data-mm=unlink]):hover { background: #ad3838; color: white; }
+  & .sm-tree { overflow: auto; flex: 1; padding: 2px 6px 2px 2px; font-size: 13px; overflow-wrap: anywhere; }
+  & details { margin-bottom: 6px; }
+  & details details { margin-left: 9px; }
+  & summary {
+    cursor: pointer;
+    background: var(--sm-wash);
+    border-radius: 5px;
+    font-weight: bold;
+    padding: 8px;
+    margin-bottom: 5px;
+  }
+  & [draggable=true] { cursor: grab; }
+  & .sm-track { padding: 3px 6px; }
+  & :is(summary, .sm-track):hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  & .sm-scenes .sm-items:not(:empty) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+    gap: 10px;
+    margin: 8px 0;
+  }
+  & .sm-card { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  & .sm-card img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; }
+  & .sm-card strong { display: block; font-size: 14px; }
+  & .sm-card small { display: inline-block; background: var(--sm-wash); padding: 2px 5px; border-radius: 4px; }
+  & .sm-active { border-color: var(--sm-green); box-shadow: 0 0 0 1px var(--sm-green); }
+  & .sm-zone { flex: 1; justify-content: center; padding: 7px; border: 1px dashed var(--sm-line); border-radius: 6px; min-height: 58px; }
+  & .sm-zone:has(strong), & button.active { border: 1px solid var(--sm-green); background: #20ac8620; }
+  & .sm-over .sm-zone { border-color: #4799ff; background: #4799ff30; }
+  & .mm-player strong { max-width: 30%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  & .volume { width: 90px; }
+  & output { font-variant-numeric: tabular-nums; }
+}

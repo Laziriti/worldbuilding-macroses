@@ -1,0 +1,45 @@
+.wb-budget-window {
+  max-height: min(900px, calc(100dvh - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+}
+.wb-budget-window .window-content {
+  min-height: 0;
+  overflow: hidden auto !important;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.wb-budget-window .window-content :is(form, .dialog-content, .form-footer) {
+  flex: none;
+  min-width: 0;
+  overflow: visible;
+}
+.wb-budget, .wb-budget .budget-summary, .wb-budget .budget-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.wb-budget label, .wb-budget .budget-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.wb-budget input { flex: none; }
+.wb-budget .budget-actions { flex-wrap: wrap; }
+.wb-budget button { flex: 1 1 150px; min-height: 32px; height: auto; white-space: normal; }
+.wb-budget progress { width: 100%; }
+.wb-budget .budget-summary {
+  border: 1px solid var(--color-border-highlight);
+  border-radius: 5px;
+  padding: 10px;
+}
+.wb-budget .budget-warning { font-weight: bold; }
+.wb-budget .budget-scroll { max-height: min(390px, 45dvh); overflow: auto; }
+.wb-budget table { width: 100%; margin: 0; font-size: 12px; }
+.wb-budget table:has(th:nth-child(4)) { min-width: 640px; }
+.wb-budget :is(th, td) { padding: 6px; text-align: left; vertical-align: top; max-width: 380px; }
+.wb-budget li { margin-bottom: 6px; }

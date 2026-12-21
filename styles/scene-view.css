@@ -1,0 +1,11 @@
+body[data-wbm-ui-hidden] :is(
+  #ui-left, #ui-top, #ui-right, #ui-bottom, #players, #logo, #hotbar,
+  #navigation, #controls, #sidebar, #fps, #pause, .main-controls,
+  .window-app, .application:has(> .window-header),
+  #tokenbar, #taskbar, #calendaria-hud, #bg3-hotbar-container,
+  #discord-voice-portraits, #action-bar, #custom-hotbar, #chat-popout,
+  #turn-marker, .token-action-hud, .combat-dock, .dice-tray,
+  #SmallTimeApp, #simple-calendar, .pf2e-hud
+):not(#notifications) {
+  display: none !important;
+}

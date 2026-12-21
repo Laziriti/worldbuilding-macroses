@@ -1,0 +1,46 @@
+.wb-paths {
+  max-height: 72vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 4px 10px 4px 2px;
+}
+.wb-paths :is(section, details) {
+  margin-block: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 6px;
+}
+.wb-paths [hidden] { display: none !important; }
+.wb-paths :is(.mp-row, label, .mp-list) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block: 5px;
+}
+.wb-paths :is(.mp-row, .mp-list) { flex-wrap: wrap; gap: 6px 16px; }
+.wb-paths .mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  column-gap: 10px;
+}
+.wb-paths :is(label, summary) { cursor: pointer; }
+.wb-paths label:has(input[type="text"]) { flex-wrap: wrap; }
+.wb-paths input[type="text"] { flex: 1 1 240px; }
+.wb-paths :is(button, select) { width: auto; }
+.wb-paths .mp-drop {
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+  text-align: center;
+  padding: 18px;
+}
+.wb-paths .mp-drop.over { background: #419a6040; }
+.wb-paths .mp-list { max-height: 145px; overflow: auto; }
+.wb-paths .mp-list button {
+  max-width: 100%;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 20px;
+}
+.wb-paths [data-section="path"], .wb-paths [data-section="extension"] { margin-inline-start: 24px; }

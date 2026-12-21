@@ -1,0 +1,45 @@
+.wbm-surface-levels {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 4px 10px 4px 2px;
+  font-size: 13px;
+}
+.wbm-surface-levels section {
+  margin-top: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.wbm-surface-levels strong {
+  display: block;
+  padding: 7px 10px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.wbm-surface-levels .sl-row {
+  padding: 8px 10px;
+  border-inline-start: 3px solid transparent;
+}
+.wbm-surface-levels .changed {
+  border-color: #39985a;
+  background: rgb(65 173 98 / 10%);
+}
+.wbm-surface-levels small {
+  margin-inline-start: 6px;
+}
+.wbm-surface-levels .sl-row div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+.wbm-surface-levels span {
+  padding: 2px 7px;
+  font-size: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 12px;
+}
+.wbm-surface-levels .changed .sl-target {
+  border-color: #39985a;
+}

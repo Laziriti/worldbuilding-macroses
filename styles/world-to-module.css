@@ -1,0 +1,39 @@
+.wb-wtm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100dvh - 190px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 10px 6px 2px;
+  overflow-wrap: anywhere;
+}
+.wb-wtm > * { flex: none; }
+.wb-wtm .wtm-drop {
+  padding: 18px;
+  border: 2px dashed var(--color-border-light-primary);
+  border-radius: 6px;
+  text-align: center;
+}
+.wb-wtm.dragging .wtm-drop { border-color: #59ae72; }
+.wb-wtm .wtm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wb-wtm .wtm-row > button { width: auto; }
+.wb-wtm .wtm-row > :is(input, select, label, span, b) { flex: 1 1 160px; min-width: 0; }
+.wb-wtm .wtm-list {
+  min-height: 60px;
+  max-height: min(34dvh, 360px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--color-border-light-primary);
+  border-radius: 5px;
+}
+.wb-wtm .wtm-list .wtm-row { margin: 3px 0; }
+.wb-wtm .wtm-list img { width: 26px; height: 26px; object-fit: cover; }
+.wb-wtm [role=log] { min-height: 160px; font: 12px/1.6 monospace; }
+.wb-wtm fieldset { display: grid; gap: 6px; }
+.wb-wtm :is(progress, textarea, select) { width: 100%; }
+.wb-wtm .wtm-warning { color: var(--color-level-error, #e56858); }
+.wb-wtm .wtm-warning:empty { display: none; }
+.wb-wtm .wtm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.wb-wtm .wtm-stats span { background: #80808020; border-radius: 4px; padding: 8px; }
+.wb-wtm .wtm-stats b { display: block; font-size: 1.25em; }

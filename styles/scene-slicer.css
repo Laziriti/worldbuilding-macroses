@@ -1,0 +1,17 @@
+.wb-slicer {
+  display: grid;
+  gap: 10px;
+  max-height: 70vh;
+  overflow: auto;
+}
+.wb-slicer fieldset { min-width: 0; }
+.wb-slicer .flexrow { gap: 8px; flex-wrap: wrap; }
+.wb-slicer label { display: flex; align-items: center; gap: 6px; margin-block: 4px; }
+.wb-slicer .slice-levels { max-height: 180px; overflow: auto; overflow-wrap: anywhere; }
+.wb-slicer .slice-levels label { padding: 4px; border-bottom: 1px solid #8884; }
+.wb-slicer label:has(input:disabled) { opacity: 0.6; }
+.wb-slicer label:has(input[type="checkbox"]:not([name="level"])) { margin-inline-start: 24px; }
+.wb-slicer input[type="number"] { flex: 1; }
+.wb-slicer input[type="text"] { flex: 1 1 65%; }
+.wb-slicer button { width: auto; }
+.wb-slicer [data-op="next"] { font-weight: bold; }

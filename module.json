@@ -1,9 +1,15 @@
 {
   "id": "worldbuilding-macroses",
   "title": "worldbuilding-macroses",
-  "version": "14.16.58",
+  "version": "14.100.100",
+  "esmodules": ["scripts/main.mjs"],
+  "languages": [
+    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "styles": ["styles/index.css"],
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "authors": [
@@ -23,26 +29,6 @@
       "label": "Актуальные макросы",
       "path": "packs/actual-macroses",
       "type": "Macro",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "archive-macroses",
-      "label": "Архив макросов",
-      "path": "packs/archive-macroses",
-      "type": "Macro",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "instruction-macroses",
-      "label": "Руководство по использованию",
-      "path": "packs/instruction-macroses",
-      "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

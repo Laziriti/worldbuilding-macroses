@@ -1,0 +1,78 @@
+.wb-quick-scene {
+  display: grid;
+  gap: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.wb-quick-scene section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.wb-quick-scene h4 {
+  flex: 0 0 100%;
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-border-light-tertiary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.wb-quick-scene label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.wb-quick-scene label:has(input[type="checkbox"]) {
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.wb-quick-scene select,
+.wb-quick-scene input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+  font-size: inherit;
+}
+
+.wb-quick-scene [data-value] {
+  min-width: 5ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-quick-scene .qs-grid { --accent: #c09240; }
+.wb-quick-scene .qs-transition { --accent: #498fc4; }
+.wb-quick-scene .qs-cal { --accent: #9770cd; }
+
+.wb-quick-scene :is(.qs-grid, .qs-transition, .qs-cal) {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.wb-quick-scene .qs-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 4px;
+}
+
+.wb-quick-scene .qs-presets h4 { grid-column: 1 / -1; }
+
+.wb-quick-scene button[data-preset] {
+  font-size: 12px;
+  padding: 4px 2px;
+  height: auto;
+  min-height: 30px;
+  white-space: normal;
+}
