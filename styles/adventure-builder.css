@@ -1,0 +1,30 @@
+.wb-builder {
+  max-height: 74vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.wb-builder fieldset { display: block; min-width: 0; border-top: 3px solid #00796b; }
+.wb-builder .ab-line {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: .75rem;
+}
+.wb-builder :is(label, select) { min-width: 0; }
+.wb-builder select { display: block; width: 100%; }
+.wb-builder .ab-drop {
+  border: 2px dashed #00796b;
+  border-radius: 6px;
+  padding: 1.1rem;
+  text-align: center;
+  margin: .75rem 0;
+  background: #00796b12;
+}
+.wb-builder .ab-sources { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+.wb-builder .ab-sources button { width: auto; max-width: 100%; white-space: normal; height: auto; }
+.wb-builder section { margin-top: .75rem; }
+.wb-builder summary { cursor: pointer; padding: .35rem; font-weight: bold; }
+.wb-builder details { border-bottom: 1px solid #8885; }
+.wb-builder details > div { max-height: 14rem; overflow: auto; padding: 0 .4rem; }
+.wb-builder details > div > div { padding: .2rem; }
+.wb-builder details label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+.wb-builder [role=status]:not(:empty) { padding: .5rem; font-weight: bold; }

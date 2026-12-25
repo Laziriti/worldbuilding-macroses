@@ -3,3 +3,6 @@
   overflow-y: auto;
   padding: 4px 12px 4px 4px;
 }
+
+.wb-updates li + li { margin-top: .8rem; }
+.wb-updates li > strong { display: block; margin-bottom: .2rem; }

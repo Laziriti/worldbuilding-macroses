@@ -1,0 +1,34 @@
+.wb-align { display: grid; gap: 9px; overflow-wrap: anywhere; }
+.wb-align p { margin: 0; }
+.wb-align .align-line { display: flex; gap: 8px; align-items: center; }
+.wb-align .align-line > * { flex: 1; min-width: 0; }
+.wb-align input[type=number] { width: 100%; margin-top: 3px; }
+.wb-align label:has(input[type=checkbox]) { display: flex; gap: 6px; align-items: center; }
+.wb-align [data-result] { background: color-mix(in srgb, #378143 18%, transparent); padding: 8px; border-radius: 4px; }
+.wb-align [aria-pressed=true] { border-color: #169878; box-shadow: inset 0 0 0 1px #169878; }
+.wb-align-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: var(--z-index-canvas, 0);
+}
+.wb-align-layer > div {
+  position: absolute;
+  background-image: linear-gradient(to right, #42ffcd 1px, #00251d99 1px 2px, transparent 2px),
+    linear-gradient(to bottom, #42ffcd 1px, #00251d99 1px 2px, transparent 2px);
+}
+.wb-align-layer > b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  font: bold 15px/1 sans-serif;
+  color: white;
+  text-indent: 18px;
+  text-shadow: 1px 1px 2px black, -1px -1px 2px black;
+  border: 2px solid #42ffcd;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px black;
+}
+.wb-align-layer > b:last-child { border-color: #ffc440; }

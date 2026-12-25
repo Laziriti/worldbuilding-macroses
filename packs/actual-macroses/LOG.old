@@ -1,25 +1,3 @@
-2026/12/21-10:43:28.828 39b8 Recovering log #2953
-2026/12/21-10:43:28.828 39b8 Level-0 table #2955: started
-2026/12/21-10:43:28.836 39b8 Level-0 table #2955: 225 bytes OK
-2026/12/21-10:43:28.844 39b8 Delete type=0 #2953
-2026/12/21-10:43:28.844 39b8 Delete type=3 #2952
-2026/12/21-17:47:06.583 1f14 Moved #2955 to level-1 225 bytes OK: files[ 0 1 1 0 0 0 0 ]
-2026/12/21-17:47:16.391 1f14 Level-0 table #2958: started
-2026/12/21-17:47:16.395 1f14 Level-0 table #2958: 114717 bytes OK
-2026/12/21-17:47:16.399 1f14 Delete type=0 #2956
-2026/12/21-17:47:16.409 1f14 Manual compaction at level-0 from '!folders!0aWwNO3dgL816NUu' @ 72057594037927935 : 1 .. '!macros!yofEGkrTKYZyjQzy' @ 0 : 0; will stop at '!macros!yUnZimjN6EDDtevd' @ 820 : 1
-2026/12/21-17:47:16.409 1f14 Compacting 1@0 + 1@1 files
-2026/12/21-17:47:16.414 1f14 Generated table #2959@0: 30 keys, 20443 bytes
-2026/12/21-17:47:16.414 1f14 Compacted 1@0 + 1@1 files => 20443 bytes
-2026/12/21-17:47:16.417 1f14 compacted to: files[ 0 1 1 0 0 0 0 ]
-2026/12/21-17:47:16.417 1f14 Delete type=2 #2955
-2026/12/21-17:47:16.417 1f14 Delete type=2 #2958
-2026/12/21-17:47:16.422 1f14 Manual compaction at level-0 from '!macros!yUnZimjN6EDDtevd' @ 820 : 1 .. '!macros!yofEGkrTKYZyjQzy' @ 0 : 0; will stop at (end)
-2026/12/21-17:47:16.426 1f14 Manual compaction at level-1 from '!folders!0aWwNO3dgL816NUu' @ 72057594037927935 : 1 .. '!macros!yofEGkrTKYZyjQzy' @ 0 : 0; will stop at '!macros!yUnZimjN6EDDtevd' @ 824 : 1
-2026/12/21-17:47:16.426 1f14 Compacting 1@1 + 1@2 files
-2026/12/21-17:47:16.433 1f14 Generated table #2960@1: 68 keys, 345683 bytes
-2026/12/21-17:47:16.433 1f14 Compacted 1@1 + 1@2 files => 345683 bytes
-2026/12/21-17:47:16.435 1f14 compacted to: files[ 0 0 1 0 0 0 0 ]
-2026/12/21-17:47:16.435 1f14 Delete type=2 #2951
-2026/12/21-17:47:16.436 1f14 Delete type=2 #2959
-2026/12/21-17:47:16.443 1f14 Manual compaction at level-1 from '!macros!yUnZimjN6EDDtevd' @ 824 : 1 .. '!macros!yofEGkrTKYZyjQzy' @ 0 : 0; will stop at (end)
+2026/12/24-23:18:50.450 96fc Recovering log #2996
+2026/12/24-23:18:50.457 96fc Delete type=0 #2996
+2026/12/24-23:18:50.457 96fc Delete type=3 #2994

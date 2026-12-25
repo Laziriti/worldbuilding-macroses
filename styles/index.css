@@ -2,6 +2,7 @@
 @import "./updates.css";
 @import "./journal-sheets.css";
 @import "./journal-splitter.css";
+@import "./journal-merger.css";
 @import "./music-manager.css";
 @import "./scene-music.css";
 @import "./quick-videos.css";
@@ -29,4 +30,10 @@
 @import "./media-paths.css";
 @import "./asset-relink.css";
 @import "./quick-roll-table.css";
+@import "./world-statistics.css";
+@import "./where-used.css";
+@import "./player-visibility.css";
+@import "./scene-alignment.css";
 @import "./spellbook.css";
+@import "./adventure-builder.css";
+@import "./unpack-adventure.css";

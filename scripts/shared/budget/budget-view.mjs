@@ -32,7 +32,7 @@ export function budgetForm(scene, level, count) {
   </section>`;
 }
 
-function size(bytes) {
+export function size(bytes) {
   if (!Number.isFinite(bytes)) return label("unknown");
   const units = t("budget_units").split(" ");
   let i = 0;

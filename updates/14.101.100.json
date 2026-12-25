@@ -1,0 +1,24 @@
+{
+  "ru": [
+    "Добавили макрос «Конструктор приключений» — Соберите главу из документов и папок мира, проверьте связанные записи и файлы, затем сохраните приключение под своим названием в компендиум мира или модуля.",
+    "Добавили макрос «Статистика мира» — Узнайте число документов, страниц, слов в журналах и объектов на сценах. Отдельно можно проверить суммарный размер локальных файлов без повторов.",
+    "Добавили макрос «Выравнивание сетки» — Укажите два пересечения на карте и число клеток между ними. Проверьте квадратную сетку на сцене и уточните размер и смещение перед сохранением.",
+    "Добавили макрос «Что видит игрок» — Проверьте доступ игрока к материалам мира, названия сцен, заметки и подписи токенов. Фильтр выделяет возможные спойлеры по настройкам и вашим ключевым словам.",
+    "Добавили макрос «Объединение журналов» — Соберите страницы нескольких журналов в новом журнале, задайте порядок и при желании сохраните группировку по категориям. Оригиналы останутся на месте.",
+    "Добавили макрос «Где используется» — Найдите ссылки на документ или файл в мире, откройте источники и замените выбранные ссылки. Возможные упоминания в коде показаны отдельно.",
+    "Добавили макрос «Распаковка приключения» — Сцены, актёров, музыку и другие материалы одного приключения можно разложить по отдельным компендиумам. Макрос сохраняет исходные ID и по выбору добавляет связанные записи.",
+    "Обновили макрос «Генерация и экспорт эскизов» — Макрос загружает сцены партиями и проверяет готовые эскизы по индексу, чтобы снизить расход памяти. В окне видны пропуски и скорость за последние 10 секунд, в отчёте — время каждого этапа.",
+    "Обновили окно «Что нового» — У каждого пункта теперь есть заголовок с названием макроса или функции и типом изменения."
+  ],
+  "en": [
+    "Added Adventure Builder — Drop world documents or folders, review linked content and file availability, then save a named adventure to a world or module Adventure pack.",
+    "Added World Statistics — Count world documents, journal pages and words, and scene objects. Check the combined size of unique local files on demand.",
+    "Added the Scene Alignment macro — Mark two intersections and enter the cell counts between them. Preview the square grid on the scene and fine-tune its size and offsets before saving.",
+    "Added the Player Visibility Inspector macro — Review a player’s access to world content, scene names, notes and token labels. Filter possible spoilers by settings and custom keywords.",
+    "Added the Journal Merger macro — Combine pages from multiple journals in a new journal, arrange the sources and optionally keep category grouping. The originals stay intact.",
+    "Added the Where Used macro — Find references to a document or file in the world, open their sources and replace selected links. Possible code mentions appear separately.",
+    "Added the Unpack Adventure macro — Split one adventure’s scenes, actors, music and other content into separate packs. The macro preserves original IDs and can include linked entries.",
+    "Updated the Generate and Export Scene Thumbnails macro — The macro loads scenes in batches and checks existing thumbnails against the index to reduce memory use. Progress shows skips and the rate over the last 10 seconds. The report shows time spent on each stage.",
+    "Updated the What’s New window — Each heading now names the macro or feature and says what changed."
+  ]
+}

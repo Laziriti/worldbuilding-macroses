@@ -132,8 +132,21 @@ export async function confirm({ selected, options }) {
     <p class="notice">${tr("warning")}</p>`, ["run", "cancel"]) === "run";
 }
 
+export function recentRate() {
+  const samples = [];
+  return (start, now, count) => {
+    if (!samples.length) samples.push({ time: start, count: 0 });
+    while (samples.length > 1 && samples[1].time <= now - 10000) samples.shift();
+    const first = samples[0];
+    samples.push({ time: now, count });
+    return now > first.time ? 1000 * (count - first.count) / (now - first.time) : 0;
+  };
+}
+
 export function openProgress(report) {
   let done = false;
+  const rate = recentRate();
+  let lastUpdate = -Infinity;
   const dialog = new foundry.applications.api.DialogV2({
     window: { title: msg("title"), icon: "fas fa-images" }, position: { width: 640 },
     content: wrap(`<div data-status>${tr("title")}</div><progress></progress><small data-active></small>
@@ -146,12 +159,17 @@ export function openProgress(report) {
     close() { done = true; return dialog.close(); },
     update(text) {
       if (state.stop || done) return;
+      const now = performance.now();
+      if (!text && now - lastUpdate < 200) return;
+      lastUpdate = now;
       const root = dialog.element;
-      const elapsed = (performance.now() - state.started) / 1000;
+      const elapsed = (now - state.started) / 1000;
       const count = report.rows.length;
       root.querySelector("[data-status]").textContent = text || (state.draining ? msg("drain") : "") +
         msg("status", { count, total: report.selected, active: state.active.size,
-          pending: state.writer?.pending || 0, speed: elapsed > 0 ? (count / elapsed).toFixed(2) : 0 });
+          pending: state.writer?.pending || 0, skipped: report.skipped,
+          recent: rate(state.started, now, count).toFixed(2),
+          speed: elapsed > 0 ? (count / elapsed).toFixed(2) : 0 });
       root.querySelector("[data-active]").textContent = [...state.active.values()].join(" · ");
       if (report.selected) {
         const bar = root.querySelector("progress");
@@ -174,6 +192,11 @@ function diagnostics(report, stats) {
     ...Object.entries(stats).map(([key, value]) => msg(key) + " " + value),
     ""];
   const fixed = n => n.toFixed(1);
+  const images = report.rows.filter(row => row.imageTiming);
+  if (images.length) {
+    const mean = key => fixed(images.reduce((sum, row) => sum + (row.imageTiming[key] ?? 0), 0) / images.length);
+    lines.push(msg("imageTimes", { fetch: mean("fetchMs"), decode: mean("decodeMs"), render: mean("renderMs") }));
+  }
   const successful = stats.updated + stats.exported + stats.cleared;
   if (processingSeconds) lines.push(msg("rates", {
     all: fixed(report.rows.length / processingSeconds), success: fixed(successful / processingSeconds)

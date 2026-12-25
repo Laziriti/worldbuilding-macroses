@@ -1,0 +1,39 @@
+.wb-statistics {
+  max-height: 72vh;
+  overflow: auto;
+  padding: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-statistics > div:not([role]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.wb-statistics section > div,
+.wb-statistics > div:first-child > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  overflow-wrap: anywhere;
+}
+
+.wb-statistics section > div:first-child,
+.wb-statistics > div:first-child > div {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-weight: bold;
+  border-radius: 4px;
+  padding-block: 7px;
+}
+
+.wb-statistics h4 {
+  margin: 12px 8px 4px;
+  font-weight: bold;
+}
+
+.wb-statistics button {
+  margin-block: 8px;
+}

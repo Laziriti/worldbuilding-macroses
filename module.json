@@ -1,7 +1,7 @@
 {
   "id": "worldbuilding-macroses",
   "title": "worldbuilding-macroses",
-  "version": "14.100.100",
+  "version": "14.101.100",
   "esmodules": ["scripts/main.mjs"],
   "languages": [
     { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },

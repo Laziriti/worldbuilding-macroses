@@ -36,7 +36,12 @@ async function displayUpdates() {
     throw new Error(`Некорректный список изменений в ${url.pathname}`);
   }
 
-  const items = changes.map(item => `<li>${foundry.utils.escapeHTML(item)}</li>`).join("");
+  const items = changes.map(item => {
+    const [heading, ...description] = item.split(" — ");
+    const title = foundry.utils.escapeHTML(heading);
+    if (!description.length) return `<li>${title}</li>`;
+    return `<li><strong>${title}</strong>${foundry.utils.escapeHTML(description.join(" — "))}</li>`;
+  }).join("");
   const action = await foundry.applications.api.DialogV2.wait({
     window: { title: t("updatesTitle", { version }) },
     position: { width: 540 },
